@@ -1,5 +1,4 @@
 import re
-from transformers import pipeline
 
 def remove_duplicates(text):
     # Chia văn bản thành các dòng, bao gồm cả các dòng trống
@@ -90,15 +89,16 @@ def process_output(text):
     # Tìm câu cuối cùng chưa hoàn chỉnh
     sentences = re.split(r'(?<=[.!?]) +', text.strip())
 
-    # Kiểm tra nếu câu cuối không kết thúc bằng dấu câu
-    if not re.match(r'[.!?]$', sentences[-1]):
-        # Xóa câu cuối cùng nếu nó không hoàn chỉnh
+    # Chỉ xóa câu cuối nếu nó không kết thúc bằng dấu câu (bị cắt giữa chừng
+    # do max_length). Nếu đó là câu duy nhất thì giữ lại, tránh trả về rỗng.
+    if len(sentences) > 1 and not re.search(r'[.!?]$', sentences[-1]):
         sentences = sentences[:-1]
 
     # Ghép các câu lại thành chuỗi hoàn chỉnh
     return ' '.join(sentences)
 
 def generate_response(user_input, model, tokenizer):
+    from transformers import pipeline  # import muộn để test không cần transformers
 
     pipe = pipeline(task="text-generation", model=model, tokenizer=tokenizer,
                     max_length=350,

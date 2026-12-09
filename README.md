@@ -29,7 +29,7 @@ Mô hình đã được tinh chỉnh với tập dữ liệu **instruction_v2** 
 
 ### Bước 3: Cài đặt các gói phụ thuộc
 ``` bash
-!pip install -r /content/vss-medical-assistant/requirments.txt
+!pip install -r /content/vss-medical-assistant/requirements.txt
 ```
 
 ### Bước 4: Chạy ứng dụng

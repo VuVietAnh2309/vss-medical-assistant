@@ -25,7 +25,7 @@ def generate_response_stream(user_input, chat_history):
 
     except Exception as e:
         chat_history.append(("Error", f"Error: {str(e)}"))
-        yield gr.Chatbot.update(value=chat_history)
+        yield gr.update(value=chat_history)
 
 custom_css = """
 #title {
